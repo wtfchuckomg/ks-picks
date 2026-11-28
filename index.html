@@ -2469,15 +2469,26 @@ function bkLiveRow(v, wk) {
   const m = /^(.*) (\d+), (.*) (\d+)$/.exec(v.card?.t || "");
   return m ? [wk, m[1], m[3], +m[2], +m[4]] : null;
 }
+// Every playoff week so far, not just this one, so a score added late to an old round lands at once too
+// (Chuck, 2026-11-28: Andover-Carroll's sectional, typed in two weeks after it was played).
+function bkPlayoffWeeks(wk) {
+  const out = [], d = new Date(2026, 9, 27);
+  for (let k = ""; out.length < 30; d.setDate(d.getDate() + 7)) {
+    k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    if (k > wk) break;
+    out.push(k);
+  }
+  return out;
+}
 function bkWatchLive() {
   const wk = bkWeekKey();
   if (BKR.wk === wk) return;
   if (BKR.unsub) BKR.unsub();
   BKR.wk = wk;
   BKR.db = BKR.db || getFirestore(initializeApp(STATS_FIREBASE, "stats"));
-  BKR.unsub = onSnapshot(query(collection(BKR.db, "pressbox"), where("public", "==", true), where("week", "==", wk)), snap => {
+  BKR.unsub = onSnapshot(query(collection(BKR.db, "pressbox"), where("public", "==", true), where("week", "in", bkPlayoffWeeks(wk))), snap => {
     const rows = [];
-    snap.forEach(d => { const r = bkLiveRow(d.data(), wk); if (r) rows.push(r); });
+    snap.forEach(d => { const v = d.data(), r = bkLiveRow(v, v.week || wk); if (r) rows.push(r); });
     BKR.live = rows;
     if (bkMergeLive()) bkLiveDraw();
   }, () => {});
