@@ -570,8 +570,8 @@ nav.adm-subnav .tab{cursor:pointer;font:inherit;font-family:var(--g-sans);font-s
     <nav class="sitebar-inner" aria-label="Kansas Media sites">
       <a class="sitelink" href="https://kansasmediarankings.com/">Media Rankings</a>
       <a class="sitelink active" href="./" aria-current="page">Pick &rsquo;Ems</a>
-      <a class="sitelink" href="https://stats.kansasmediarankings.com/">FB Stats</a>
-      <a class="sitelink" href="https://bball.kansasmediarankings.com/">BB Stats</a>
+      <a class="sitelink" href="https://football.pressrowlive.com/">FB Stats</a>
+      <a class="sitelink" href="https://bball.pressrowlive.com/">BB Stats</a>
       <a class="sitelink" href="https://kansasmediarankings.com/helmets.html">Helmets</a>
     </nav>
   </div>
@@ -2324,7 +2324,7 @@ const bkTab = c => c === "8M-I" ? "8-Man I" : c === "8M-II" ? "8-Man II" : c ===
 const BK_ROUND = ["Week 9", "Regional", "Sectional", "Sub-State", "State"];
 const BK_SHORT = ["Wk 9", "Reg", "Sec", "Sub", "State"];
 const BK_PTS = [1, 2, 4, 8, 16];
-const BK_STATS = "https://stats.kansasmediarankings.com/";
+const BK_STATS = "https://football.pressrowlive.com/";
 const bkGid = (c, r, i) => `${c}_${r}_${i}`;
 const bkLocked = () => Date.now() >= BK_LOCK.getTime();
 const BK_INFO = Object.fromEntries(BK_CLASSES.map(c =>
